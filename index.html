@@ -2,31 +2,30 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Open in Browser</title>
+  <title>Redirecting…</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <script>
+    window.onload = function () {
+      const isAndroid = /Android/i.test(navigator.userAgent);
+
+      if (isAndroid) {
+        // Android → force Chrome using intent
+        window.location.href =
+          "intent://rubulhoquechoudhury.github.io/#Intent;" +
+          "scheme=https;" +
+          "package=com.android.chrome;" +
+          "action=android.intent.action.VIEW;" +
+          "category=android.intent.category.BROWSABLE;" +
+          "end;";
+      } else {
+        // iOS / others → normal browser
+        window.location.href = "https://rubulhoquechoudhury.github.io/";
+      }
+    };
+  </script>
 </head>
-<body style="font-family: sans-serif; text-align: center; padding: 40px;">
-
-  <h2>Open Website</h2>
-
-  <!-- Android: opens Chrome -->
-  <a href="intent://rubulhoquechoudhury.github.io/#Intent;
-scheme=https;
-package=com.android.chrome;
-action=android.intent.action.VIEW;
-category=android.intent.category.BROWSABLE;
-end;"
-     style="display:inline-block;padding:12px 20px;background:#000;color:#fff;text-decoration:none;border-radius:6px;">
-     Open in Chrome (Android)
-  </a>
-
-  <br><br>
-
-  <!-- iOS / fallback -->
-  <a href="https://rubulhoquechoudhury.github.io/"
-     style="display:inline-block;padding:12px 20px;border:1px solid #000;text-decoration:none;border-radius:6px;">
-     Open Normally
-  </a>
-
+<body>
+  Redirecting…
 </body>
 </html>
